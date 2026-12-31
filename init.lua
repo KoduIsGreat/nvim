@@ -209,6 +209,18 @@ vim.keymap.set('n', '¬', '<C-w><C-l>', { desc = 'Move focus to the right window
 vim.keymap.set('n', '∆', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '˚', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+-- ctrl+h/j/k/l: move between Neovim windows, then on to the next tmux pane at the edge.
+-- Counterpart to the is_vim bindings in ~/.tmux.conf, which forward these keys to Neovim.
+for key, tmux_dir in pairs { h = 'L', j = 'D', k = 'U', l = 'R' } do
+  vim.keymap.set('n', '<C-' .. key .. '>', function()
+    local win = vim.api.nvim_get_current_win()
+    vim.cmd.wincmd(key)
+    if vim.api.nvim_get_current_win() == win and vim.env.TMUX_PANE then
+      vim.system { 'tmux', 'select-pane', '-t', vim.env.TMUX_PANE, '-' .. tmux_dir }
+    end
+  end, { desc = 'Move focus (' .. key .. ') across windows and tmux panes' })
+end
+
 -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
 -- vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
 -- vim.keymap.set("n", "<C-S-l>", "<C-w>L", { desc = "Move window to the right" })

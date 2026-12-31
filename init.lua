@@ -686,7 +686,7 @@ require('lazy').setup({
             filetypes = { 'go' },
             settings = {
               gopls = {
-                buildFlags = { '-tags=duckdb_arrow' },
+                buildFlags = { '-tags=docker,duckdb_arrow' },
               },
             },
           },

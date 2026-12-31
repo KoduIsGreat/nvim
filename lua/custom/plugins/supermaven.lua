@@ -1,6 +1,7 @@
 return {
   {
     'supermaven-inc/supermaven-nvim',
+    enabled = false, -- its download server is offline ("DEPLOYMENT_DISABLED"), so setup errors on every startup
     config = function()
       require('supermaven-nvim').setup {
         keymaps = {
